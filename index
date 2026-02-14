@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rita ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+  padding: 40px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  text-align: center;
+  color: white;
+  position: relative;
+  transition: 0.6s ease;
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-weight: 300;
+  margin-bottom: 30px;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes {
+  background: white;
+  color: #ff4b7d;
+  font-weight: bold;
+}
+
+.yes:hover {
+  transform: scale(1.1);
+}
+
+.no {
+  background: rgba(255,255,255,0.4);
+  color: white;
+  position: absolute;
+}
+
+.fade {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.heart {
+  position: absolute;
+  color: white;
+  animation: float 6s linear infinite;
+  font-size: 20px;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_0f4c55a6d3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="app">
+  <h1>Rita 💖</h1>
+  <h2>Will you be my Valentine?</h2>
+  <button class="yes" onclick="nextStep()">Yes 🥰</button>
+  <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<script>
+const app = document.getElementById("app");
+const noBtn = document.getElementById("noBtn");
+
+// Move "No" button
+noBtn.addEventListener("mouseover", function() {
+  const x = Math.random() * 250;
+  const y = Math.random() * 300;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+setInterval(createHeart, 500);
+
+// Transition to girlfriend question
+function nextStep() {
+  app.classList.add("fade");
+  setTimeout(() => {
+    app.innerHTML = `
+      <h1>Rita ❤️</h1>
+      <h2>Since you're my Valentine... will you be my girlfriend?</h2>
+      <button class="yes" onclick="finalMessage()">Yes 💍</button>
+      <button class="no" id="noBtn2">No 😅</button>
+    `;
+    app.classList.remove("fade");
+
+    const noBtn2 = document.getElementById("noBtn2");
+    noBtn2.addEventListener("mouseover", function() {
+      const x = Math.random() * 250;
+      const y = Math.random() * 300;
+      noBtn2.style.left = x + "px";
+      noBtn2.style.top = y + "px";
+    });
+
+  }, 600);
+}
+
+// Final romantic message
+function finalMessage() {
+  app.classList.add("fade");
+  setTimeout(() => {
+    app.innerHTML = `
+      <h1>Rita… You Said Yes 💖</h1>
+      <h2>
+  Rita… you’ve become someone I genuinely care about.  
+
+  You make ordinary moments feel special, 
+  and just knowing you brings a different kind of happiness into my life.  
+
+  I don’t want something temporary — 
+  I want something meaningful, respectful, and real.  
+
+  I want to support you, laugh with you, grow with you,
+  and create something beautiful together.    
+        <br><br>
+        This is just the beginning of our story ❤️
+      </h2>
+    `;
+    app.classList.remove("fade");
+  }, 600);
+}
+</script>
+
+</body>
+</html>
